@@ -1,4 +1,5 @@
 import { Clock3 } from 'lucide-react'
+import { RefreshButton } from './RefreshButton'
 
 // music-lesson-portal の AppShell を流用(ログイン・ロール表示を外し、出典表記を足した)
 type Props = {
@@ -20,7 +21,10 @@ export function AppShell({ updatedAt, children }: Props) {
               Private
             </span>
           </div>
-          {updatedAt && <span className="shrink-0 whitespace-nowrap text-[11px] sm:text-xs text-zinc-500">集計 <span className="sm:hidden">{updatedAt.slice(5).replace('-', '/')}</span><span className="hidden sm:inline">{updatedAt}(日本時間)</span></span>}
+          <div className="flex shrink-0 items-center gap-2">
+            {updatedAt && <span className="shrink-0 whitespace-nowrap text-[11px] sm:text-xs text-zinc-500">集計 <span className="sm:hidden">{updatedAt.slice(5).replace('-', '/')}</span><span className="hidden sm:inline">{updatedAt}(日本時間)</span></span>}
+            <RefreshButton />
+          </div>
         </div>
       </header>
 
