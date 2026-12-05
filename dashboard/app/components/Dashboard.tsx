@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+import { Table2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Segmented, Status } from './ui'
 import { TabQuality } from './TabQuality'
@@ -42,7 +44,12 @@ export function Dashboard({ parks }: { parks: ParkData[] }) {
           <h1 className="text-xl font-bold text-white">{d.park_name}</h1>
           <p className="text-xs text-zinc-500 mt-1">分析計画書(11/24〜12/26)の成果物の順に表示。時刻は現地({d.park === 'TDL' || d.park === 'TDS' ? '日本時間' : '太平洋時間'})。いま{d.data_days}日分</p>
         </div>
-        <Segmented value={parkId} options={parks.map(p => [p.park, p.park] as [string, string])} onChange={setParkId} />
+        <div className="flex flex-wrap items-center gap-2">
+          <Link href={`/records?park=${d.park}`} className="inline-flex items-center gap-1 rounded-xl border border-zinc-800 bg-zinc-900/60 px-3 py-1.5 text-xs text-zinc-300 hover:border-zinc-700">
+            <Table2 size={12} aria-hidden />記録を見る
+          </Link>
+          <Segmented value={parkId} options={parks.map(p => [p.park, p.park] as [string, string])} onChange={setParkId} />
+        </div>
       </div>
 
       {/* 成果物のタブ(期限・中身・使えるデータの目安) */}
