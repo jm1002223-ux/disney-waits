@@ -4,7 +4,7 @@ import { loadPark } from '../lib/load'
 import type { ParkData } from '../lib/types'
 
 
-export const revalidate = 300 // 5分ごとに集計を読み直す
+export const dynamic = "force-dynamic" // 開くたびに最新の集計を読む(取っておいた古い画面を出さない)
 
 export default async function LabPage() {
   const parks = (await Promise.all(['DL', 'DCA', 'TDL', 'TDS'].map(loadPark))).filter((p): p is ParkData => p !== null)

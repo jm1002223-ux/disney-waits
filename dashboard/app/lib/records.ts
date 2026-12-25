@@ -18,7 +18,8 @@ export type DayRecords = { park: string; date: string; times: string[]; rides: R
 type RidesJson = Record<string, Record<string, { queue_times_id?: number; name: string }>>
 
 async function getText(url: string) {
-  const r = await fetch(url, { next: { revalidate: 300 } })
+  // 開くたびに読み直す。?t= は GitHub 側の数分の保存をよけるため(1分単位)
+  const r = await fetch(`${url}?t=${Math.floor(Date.now() / 60000)}`, { cache: "no-store" })
   return r.ok ? r.text() : null
 }
 
